@@ -1263,11 +1263,11 @@
         </div>
       </section>
 
-      <!-- WITHDRAWAL SECTION (MIN 3000 STORM, 200 FEE, ONE PURCHASED MINER) -->
+      <!-- WITHDRAWAL SECTION (MIN 10000 STORM, 200 FEE, ONE PURCHASED MINER) -->
       <section class="solid-card">
         <div class="card-title">Withdraw STORM</div>
         <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
-          <strong></strong> Minimum 3000 STORM, 200 STORM fee, and at least one approved miner purchase.
+          <strong></strong> Minimum 10000 STORM, 200 STORM fee, and at least one approved miner purchase.
         </div>
         <div class="grid-2" style="margin-bottom: 10px;">
           <div class="stat-box">
@@ -1415,7 +1415,7 @@
   </div>
 
   <!-- =========================================================
-       MODAL 3: WITHDRAWAL REQUEST (MIN 3000 + 200 FEE)
+       MODAL 3: WITHDRAWAL REQUEST (MIN 10000 + 200 FEE)
   ========================================================= -->
   <div id="withdrawModal" class="modal-overlay">
     <div class="modal-window">
@@ -1436,8 +1436,8 @@
       </div>
 
       <div>
-        <label style="font-size: 11px; color: var(--text-muted);">Amount (Minimum 3000 STORM):</label>
-        <input type="number" id="inputWithdrawAmount" class="input-field" placeholder="3000" min="3000" step="0.001" style="margin-top: 4px;" oninput="updateWithdrawalBreakdown()" />
+        <label style="font-size: 11px; color: var(--text-muted);">Amount (Minimum 10000 STORM):</label>
+        <input type="number" id="inputWithdrawAmount" class="input-field" placeholder="10000" min="10000" step="0.001" style="margin-top: 4px;" oninput="updateWithdrawalBreakdown()" />
       </div>
 
       <div class="stat-box" style="background: #11141A;">
@@ -1478,7 +1478,7 @@
       RECEIVING_ADDRESS: "UQCo0-D4DWT4Q99BJ35ONA7wduh_qtNwwpni55UyMhsFcY-x",
       CONTRACT_ADDRESS: "EQBsosmcZrD6FHijA7qWGLw5wo_aH8UN435hi935jJ_STORM",
       DEXSCREENER_API: "https://api.dexscreener.com/latest/dex/tokens/EQBsosmcZrD6FHijA7qWGLw5wo_aH8UN435hi935jJ_STORM",
-      MIN_WITHDRAWAL_STORM: 3000,
+      MIN_WITHDRAWAL_STORM: 10000,
       WITHDRAWAL_FEE_STORM: 200,
       MIN_VERIFIED_REFERRALS: 0,
       VERIFICATION_COST_TON: 0.5,
@@ -2531,7 +2531,7 @@
     }
 
     /* -------------------------------------------------------------
-       15. WITHDRAWALS (MIN 3000 STORM, 200 FEE, MINER REQUIRED)
+       15. WITHDRAWALS (MIN 10000 STORM, 200 FEE, MINER REQUIRED)
     ------------------------------------------------------------- */
     function hasApprovedMinerPurchase() {
       return (AppState.transactions || []).some(t =>
@@ -3061,7 +3061,7 @@
     var wBtn = document.querySelector('button[onclick="openWithdrawModal()"]');
     wBtn.insertAdjacentHTML("beforebegin",
       '<div class="prog-wrap"><div><div class="prog-row"><span>Miner purchase</span><b id="wdMinerTxt">Not purchased</b></div><div class="prog-track"><i id="wdMinerBar"></i></div></div>' +
-      '<div><div class="prog-row"><span>Minimum balance</span><b id="wdBalTxt">0 / 3000 STORM</b></div><div class="prog-track"><i id="wdBalBar"></i></div></div></div>');
+      '<div><div class="prog-row"><span>Minimum balance</span><b id="wdBalTxt">0 / 10000 STORM</b></div><div class="prog-track"><i id="wdBalBar"></i></div></div></div>');
     function updateWdProg() {
       var min = STORM_CONFIG.MIN_WITHDRAWAL_STORM, bal = Number(AppState.balances.available) || 0;
       var ownsMiner = hasApprovedMinerPurchase();
